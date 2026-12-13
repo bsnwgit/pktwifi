@@ -456,7 +456,7 @@ export default function Settings() {
       {/* Security */}
       {tab === 'security' && (
         <div className="flex gap-4 items-start">
-          <div className="flex flex-col gap-1.5 w-48 flex-shrink-0">
+          <div className="flex flex-col gap-1.5 w-48 shrink-0">
             {SECURITY_TABS.filter(st => !st.adminOnly || isAdmin).map(st => (
               <button
                 key={st.id}
@@ -605,7 +605,7 @@ export default function Settings() {
       {/* Data */}
       {tab === 'data' && (
         <div className="flex gap-4 items-start">
-          <div className="flex flex-col gap-1.5 w-48 flex-shrink-0">
+          <div className="flex flex-col gap-1.5 w-48 shrink-0">
             {DATA_TABS.map(dt => (
               <button
                 key={dt.id}
@@ -960,7 +960,7 @@ export default function Settings() {
               </Field>
               <Field label="Payload template" hint="Jinja2 template; vars: alert_name, message, severity, fired_at">
                 <textarea value={str('notify_webhook_payload_template')} onChange={e => set('notify_webhook_payload_template', e.target.value)}
-                  rows={4} className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  rows={4} className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
               </Field>
               <SendTestButton channel="webhook" />
             </>

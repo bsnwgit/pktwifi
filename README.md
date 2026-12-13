@@ -202,6 +202,7 @@ their own top-level nav items — see [Settings](#settings). See
 - Python 3.10+
 - Node.js + npm (only needed to build the frontend — see
   [Frontend Build & Deploy](#frontend-build--deploy))
+- Browser: Safari 16.4+, Chrome 111+ or Firefox 128+ (required by Tailwind CSS 4)
 
 ---
 

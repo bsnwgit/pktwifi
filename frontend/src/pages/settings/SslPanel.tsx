@@ -110,7 +110,7 @@ export function SslPanel() {
         <div className="bg-gray-800 border border-gray-700 rounded-xl p-4 space-y-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green-400 flex-shrink-0"></span>
+              <span className="w-2 h-2 rounded-full bg-green-400 shrink-0"></span>
               <span className="text-sm font-medium text-white">Certificate installed</span>
             </div>
             <span className={`text-xs font-medium ${expColor}`}>{expBadge}</span>
@@ -125,7 +125,7 @@ export function SslPanel() {
         </div>
       ) : (
         <div className="flex items-center gap-2 text-sm text-white">
-          <span className="w-2 h-2 rounded-full bg-gray-600 flex-shrink-0"></span>
+          <span className="w-2 h-2 rounded-full bg-gray-600 shrink-0"></span>
           No certificate installed · running HTTP
         </div>
       )}
@@ -149,7 +149,7 @@ export function SslPanel() {
             <label className="block text-xs text-gray-400 mb-1">Passphrase</label>
             <input type="password" value={passphrase} onChange={e => setPassphrase(e.target.value)}
               placeholder="PFX passphrase"
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
           </div>
           <div className="flex items-center gap-3">
             <button onClick={uploadPfx} disabled={!pfxReady || uploading}

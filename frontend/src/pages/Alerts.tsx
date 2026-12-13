@@ -102,7 +102,7 @@ function TimeRangeControl({ onChange }: { onChange: (window: TimeWindow) => void
             emit(p, customFrom, customTo)
           }
         }}
-        className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-sky-500"
+        className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-sky-500"
       >
         {TIME_RANGES.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
       </select>
@@ -117,7 +117,7 @@ function TimeRangeControl({ onChange }: { onChange: (window: TimeWindow) => void
               setCustomFrom(v)
               applyCustom(v, customTo)
             }}
-            className="bg-gray-800 border border-gray-700 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-sky-500"
+            className="bg-gray-800 border border-gray-700 rounded-lg px-2 py-1 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-sky-500"
           />
           <span className="text-xs text-gray-500">to</span>
           <input
@@ -129,7 +129,7 @@ function TimeRangeControl({ onChange }: { onChange: (window: TimeWindow) => void
               setCustomTo(v)
               applyCustom(customFrom, v)
             }}
-            className="bg-gray-800 border border-gray-700 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-sky-500"
+            className="bg-gray-800 border border-gray-700 rounded-lg px-2 py-1 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-sky-500"
           />
           {rangeError && <span className="text-xs text-red-400">{rangeError}</span>}
         </>
@@ -173,7 +173,7 @@ function Pagination({ page, totalPages, onChange }: { page: number; totalPages: 
   const blockEnd   = Math.min(blockStart + 4, totalPages)
   const pages = Array.from({ length: blockEnd - blockStart + 1 }, (_, i) => blockStart + i)
   const btn = (p: number) => [
-    'text-xs min-w-[1.75rem] px-2 py-1 rounded-lg border transition-colors',
+    'text-xs min-w-7 px-2 py-1 rounded-lg border transition-colors',
     p === page
       ? 'bg-sky-600/30 border-sky-500 text-sky-200'
       : 'bg-gray-800 border-gray-700 text-gray-400 hover:text-white',
@@ -310,24 +310,24 @@ function RuleModal({ rule, onClose, onSaved }: { rule?: AlertRule | null; onClos
           <div>
             <label className="text-xs text-white block mb-1">Name</label>
             <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} required
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-sky-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">Condition</label>
             <select value={form.condition_type} onChange={e => setForm(f => ({ ...f, condition_type: e.target.value as AlertConditionType }))}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500">
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-sky-500">
               {(Object.keys(CONDITION_LABELS) as AlertConditionType[]).map(c => <option key={c} value={c}>{CONDITION_LABELS[c]}</option>)}
             </select>
           </div>
           <div>
             <label className="text-xs text-white block mb-1">Threshold (optional)</label>
             <input type="number" value={form.threshold} onChange={e => setForm(f => ({ ...f, threshold: e.target.value }))}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-sky-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">Severity</label>
             <select value={form.severity} onChange={e => setForm(f => ({ ...f, severity: e.target.value as 'critical' | 'warning' | 'info' }))}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500">
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-sky-500">
               <option value="critical">Critical</option>
               <option value="warning">Warning</option>
               <option value="info">Info</option>
@@ -512,11 +512,11 @@ export default function Alerts() {
               value={eventsFilter}
               onChange={e => { setEventsFilter(e.target.value); setEventsPage(1) }}
               placeholder="Filter by message…"
-              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-56 focus:outline-none focus:ring-1 focus:ring-sky-500"
+              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-56 focus:outline-hidden focus:ring-1 focus:ring-sky-500"
             />
             {eventsFilter && <button onClick={() => { setEventsFilter(''); setEventsPage(1) }} className="text-xs text-white hover:text-white">✕</button>}
             <select value={eventsSevFilter} onChange={e => { setEventsSevFilter(e.target.value); setEventsPage(1) }}
-              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-sky-500">
+              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-sky-500">
               <option value="">All severities</option>
               <option value="critical">Critical</option>
               <option value="warning">Warning</option>
@@ -547,7 +547,7 @@ export default function Alerts() {
                   id="active-alerts-per-page"
                   value={eventsPageSize}
                   onChange={e => changeEventsPageSize(Number(e.target.value))}
-                  className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-sky-500"
+                  className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-sky-500"
                 >
                   {PAGE_SIZE_OPTIONS.map(size => (
                     <option key={size} value={size}>{size}</option>
@@ -574,11 +574,11 @@ export default function Alerts() {
               value={historyFilter}
               onChange={e => { setHistoryFilter(e.target.value); setHistoryPage(1) }}
               placeholder="Filter by message…"
-              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-56 focus:outline-none focus:ring-1 focus:ring-sky-500"
+              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-56 focus:outline-hidden focus:ring-1 focus:ring-sky-500"
             />
             {historyFilter && <button onClick={() => { setHistoryFilter(''); setHistoryPage(1) }} className="text-xs text-white hover:text-white">✕</button>}
             <select value={historySevFilter} onChange={e => { setHistorySevFilter(e.target.value); setHistoryPage(1) }}
-              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-sky-500">
+              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-sky-500">
               <option value="">All severities</option>
               <option value="critical">Critical</option>
               <option value="warning">Warning</option>
@@ -605,7 +605,7 @@ export default function Alerts() {
                   id="alert-history-per-page"
                   value={historyPageSize}
                   onChange={e => changeHistoryPageSize(Number(e.target.value))}
-                  className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-sky-500"
+                  className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-sky-500"
                 >
                   {PAGE_SIZE_OPTIONS.map(size => (
                     <option key={size} value={size}>{size}</option>
@@ -632,7 +632,7 @@ export default function Alerts() {
               value={rulesFilter}
               onChange={e => setRulesFilter(e.target.value)}
               placeholder="Filter by name, condition, severity…"
-              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-56 focus:outline-none focus:ring-1 focus:ring-sky-500"
+              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-56 focus:outline-hidden focus:ring-1 focus:ring-sky-500"
             />
             {rulesFilter && <button onClick={() => setRulesFilter('')} className="text-xs text-white hover:text-white">✕</button>}
             <span className="text-xs text-white ml-auto">{displayedRules.length} rule{displayedRules.length !== 1 ? 's' : ''}</span>

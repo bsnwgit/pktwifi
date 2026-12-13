@@ -264,7 +264,7 @@ export default function SignalScope({
       </div>
 
       {n > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-2 flex-shrink-0">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pt-2 shrink-0">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             {(['good', 'fair', 'poor'] as const).map(c => (
               <span key={c} className="flex items-center gap-1.5 font-mono text-[9.5px] text-gray-400">
