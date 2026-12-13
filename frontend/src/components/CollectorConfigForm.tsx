@@ -14,7 +14,7 @@ import SiteSelect from './SiteSelect'
  * the username/password fields when API-key mode is selected).
  */
 
-const inputCls = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500'
+const inputCls = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500'
 const smallBtnCls = 'shrink-0 text-xs text-white border border-gray-700 rounded-lg px-2.5 py-1.5 hover:bg-gray-800 transition-colors'
 
 function FieldWrapper({ field, children }: { field: FieldSchema; children: React.ReactNode }) {
@@ -69,7 +69,7 @@ function HostListInput({ field, value, onChange, sites }: {
               sites={sites}
               value={row[sf.key] ?? ''}
               onChange={v => setCell(i, sf.key, v)}
-              className="flex-1 min-w-[120px] bg-gray-900 border border-gray-700 rounded-lg px-2.5 py-1.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+              className="flex-1 min-w-[120px] bg-gray-900 border border-gray-700 rounded-lg px-2.5 py-1.5 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-sky-500"
             />
           ) : (
             <input
@@ -77,7 +77,7 @@ function HostListInput({ field, value, onChange, sites }: {
               value={row[sf.key] ?? ''}
               onChange={e => setCell(i, sf.key, e.target.value)}
               placeholder={sf.placeholder || sf.label}
-              className="flex-1 min-w-[120px] bg-gray-900 border border-gray-700 rounded-lg px-2.5 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              className="flex-1 min-w-[120px] bg-gray-900 border border-gray-700 rounded-lg px-2.5 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500"
             />
           ))}
           <button type="button" onClick={() => removeAt(i)} className={smallBtnCls}>Remove</button>

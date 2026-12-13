@@ -49,7 +49,7 @@ export function CredentialFormModal({ cred, onClose, onSaved }: {
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
 
-  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500'
+  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500'
   const secretPlaceholder = (has: boolean | undefined) => (editing && has ? '•••••••• (unchanged)' : '')
 
   const submit = async (e: React.FormEvent) => {

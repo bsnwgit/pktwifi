@@ -139,12 +139,12 @@ export default function AccessPoints() {
           placeholder="Search name, MAC, IP, vendor, model, status, site, floor…"
           value={search}
           onChange={e => setSearch(e.target.value)}
-          className="text-sm bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-lg px-3 py-1.5 w-64 focus:outline-none focus:border-sky-500"
+          className="text-sm bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-lg px-3 py-1.5 w-64 focus:outline-hidden focus:border-sky-500"
         />
         <select
           value={status}
           onChange={e => setStatus(e.target.value)}
-          className="text-sm bg-gray-800 border border-gray-700 text-gray-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-sky-500"
+          className="text-sm bg-gray-800 border border-gray-700 text-gray-300 rounded-lg px-2.5 py-1.5 focus:outline-hidden focus:border-sky-500"
         >
           <option value="">All statuses</option>
           <option value="online">Online</option>
@@ -165,7 +165,7 @@ export default function AccessPoints() {
             id="access-points-per-page"
             value={pageSize}
             onChange={e => changePageSize(Number(e.target.value))}
-            className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-sky-500"
+            className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-sky-500"
           >
             {PAGE_SIZE_OPTIONS.map(size => (
               <option key={size} value={size}>{size}</option>

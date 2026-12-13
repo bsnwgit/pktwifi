@@ -9,7 +9,7 @@ import { api, AccessPoint, Floor, Site } from '../../api/client'
 import HelpButton from '../../components/HelpButton'
 import { INSTRUMENT } from '../../components/instrument'
 
-const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500'
+const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-sky-500'
 const btn = 'px-4 py-2 text-sm bg-sky-600 hover:bg-sky-500 text-white rounded-lg disabled:opacity-50'
 
 function FloorModal({ sites, onClose, onSaved }: { sites: Site[]; onClose: () => void; onSaved: () => void }) {
@@ -256,7 +256,7 @@ function FloorEditor({ floor, onChanged, onClose }: { floor: Floor; onChanged: (
                 {aps.map(a => (
                   <div key={a.id} className={`px-3 py-2 text-xs ${armed === a.id ? 'bg-gray-800' : 'hover:bg-gray-800/40'}`}>
                     <button className="text-left w-full text-white" onClick={() => setArmed(armed === a.id ? null : a.id)}>
-                      <div className="break-words">{a.name}</div>
+                      <div className="wrap-break-word">{a.name}</div>
                       <div className="text-gray-400">{stateOf(a)}</div>
                     </button>
                     {a.floor_id === floor.id && a.x_px != null && (

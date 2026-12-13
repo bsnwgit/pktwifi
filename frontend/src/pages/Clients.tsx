@@ -93,7 +93,7 @@ export default function Clients() {
           placeholder="Search hostname, MAC, IP, SSID, band, channel, signal, rate…"
           value={search}
           onChange={e => setSearch(e.target.value)}
-          className="text-sm bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-lg px-3 py-1.5 w-64 focus:outline-none focus:border-sky-500"
+          className="text-sm bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-lg px-3 py-1.5 w-64 focus:outline-hidden focus:border-sky-500"
         />
         {apFilterId && (
           <div className="flex items-center gap-1.5 bg-sky-900/30 border border-sky-700/40 rounded-lg px-3 py-1.5 text-xs text-sky-300">
@@ -132,7 +132,7 @@ export default function Clients() {
             id="clients-per-page"
             value={pageSize}
             onChange={e => changePageSize(Number(e.target.value))}
-            className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-sky-500"
+            className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-sky-500"
           >
             {PAGE_SIZE_OPTIONS.map(size => (
               <option key={size} value={size}>{size}</option>

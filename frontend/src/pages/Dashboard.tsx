@@ -151,7 +151,7 @@ function Card({ title, chip, children, className = '' }: {
 }) {
   return (
     <section className={`bg-gray-900 rounded-xl border border-gray-800 p-4 flex flex-col min-w-0 ${className}`}>
-      <div className="flex items-center justify-between gap-3 mb-3 flex-shrink-0">
+      <div className="flex items-center justify-between gap-3 mb-3 shrink-0">
         <h2 className="text-sm font-semibold text-white truncate">{title}</h2>
         {chip}
       </div>
@@ -184,7 +184,7 @@ function Readout({ label, value, unit, sub, tone = 'ink', gauge, onClick }: {
     <div
       className={`f-tick relative bg-gray-950 px-4 py-3.5 min-h-[104px] flex flex-col min-w-0 transition-colors ${
         gauge !== undefined ? 'pr-[62px]' : ''
-      } ${onClick ? 'cursor-pointer hover:bg-blue-500/[0.03]' : ''}`}
+      } ${onClick ? 'cursor-pointer hover:bg-blue-500/3' : ''}`}
       onClick={onClick}
     >
       <div className="f-lbl f-lbl-gold">{label}</div>
@@ -619,7 +619,7 @@ function BusiestAccessPoints({ aps, hotPct, onOpen }: {
                       background: `linear-gradient(90deg, rgba(138,216,234,.18), ${INSTRUMENT.ice})`,
                       boxShadow: `0 0 6px ${INSTRUMENT.ice}55`,
                     }} />
-              <span className="absolute -top-[2px] w-px h-[5px]"
+              <span className="absolute top-[-2px] w-px h-[5px]"
                     style={{ left: `${share}%`, background: INSTRUMENT.goldHi, boxShadow: `0 0 5px ${INSTRUMENT.goldHi}` }} />
             </span>
             <span className="font-mono text-[10px] text-cyan-400 w-7 text-right flex-none">{a.clients}</span>
@@ -931,7 +931,7 @@ export default function Dashboard() {
       </div>
 
       {error && data && (
-        <div className="border border-red-500/40 bg-red-500/[0.06] px-3 py-2 text-xs text-red-300">
+        <div className="border border-red-500/40 bg-red-500/6 px-3 py-2 text-xs text-red-300">
           Refresh failed ({error}) — showing the reading from {new Date(data.window.until * 1000).toLocaleTimeString()}.
         </div>
       )}

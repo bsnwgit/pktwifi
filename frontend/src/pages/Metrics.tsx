@@ -129,7 +129,7 @@ export default function Metrics() {
               placeholder="Search access points…"
               value={apSearch}
               onChange={e => setApSearch(e.target.value)}
-              className="w-full text-sm bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-sky-500"
+              className="w-full text-sm bg-gray-800 border border-gray-700 text-white placeholder-gray-500 rounded-lg px-2.5 py-1.5 focus:outline-hidden focus:border-sky-500"
             />
           </div>
           <div className="max-h-[65vh] overflow-y-auto">

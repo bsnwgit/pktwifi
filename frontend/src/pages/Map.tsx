@@ -112,7 +112,7 @@ export default function MapPage() {
       .some(v => (v ?? '').toLowerCase().includes(q)))
   }, [clients, search])
 
-  const inp = 'text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-1.5 focus:outline-none focus:border-sky-500'
+  const inp = 'text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-1.5 focus:outline-hidden focus:border-sky-500'
 
   return (
     <div className="space-y-4">
@@ -200,7 +200,7 @@ export default function MapPage() {
                 <div className="bg-gray-900 border border-gray-800 p-4 text-sm text-white">
                   {selected ? (
                     <div className="space-y-1.5">
-                      <div className="font-semibold break-words">{selected.hostname || selected.mac_address}</div>
+                      <div className="font-semibold wrap-break-word">{selected.hostname || selected.mac_address}</div>
                       <div className="text-xs text-gray-400 break-all">{selected.mac_address}{selected.ip_address ? ` · ${selected.ip_address}` : ''}</div>
                       <div>{method(selected)}</div>
                       <div className="text-xs text-gray-400">
